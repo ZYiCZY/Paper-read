@@ -1765,6 +1765,235 @@ button {
 }
 
 /* ==========================================================================
+   Custom Paper Importer (PDF / Paste Text)
+   ========================================================================== */
+.importer-drawer {
+  background: var(--white);
+  border: 1px solid var(--navy-200);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  display: none;
+}
+
+.importer-drawer.open {
+  display: block;
+}
+
+.importer-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.importer-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+}
+
+.importer-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.pdf-dropzone {
+  border: 2px dashed var(--navy-200);
+  border-radius: var(--radius-md);
+  background: var(--navy-50);
+  padding: 26px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.pdf-dropzone:hover,
+.pdf-dropzone.dragover {
+  border-color: var(--navy-700);
+  background: var(--navy-100);
+}
+
+.pdf-dropzone-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--navy-900);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.pdf-status {
+  font-size: 0.84rem;
+  color: var(--navy-700);
+  font-weight: 500;
+  min-height: 20px;
+}
+
+/* ==========================================================================
+   Gamified Quest & XP Progress Bar (Scholarly Navy Theme)
+   ========================================================================== */
+.quest-bar {
+  background: var(--navy-900);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.quest-bar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.quest-rank-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quest-rank-badge {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--white);
+  color: var(--navy-900);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+
+.quest-xp-text {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--navy-200);
+}
+
+.quest-progress-track {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.quest-progress-fill {
+  height: 100%;
+  background: var(--white);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.quest-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.quest-step {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.78);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.quest-step.done {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--white);
+}
+
+.quest-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.quest-step.done .quest-check {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--navy-900);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   AI Deep Quiz Upgrade Panel (Mode B)
+   ========================================================================== */
+.ai-quiz-bar {
+  background: var(--navy-50);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ai-quiz-drawer {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 28px;
+  display: none;
+}
+
+.ai-quiz-drawer.open {
+  display: block;
+}
+
+.ai-quiz-steps {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ai-step-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.ai-step-box h4 {
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 980px) {
@@ -1773,8 +2002,14 @@ button {
   .imrad-layout,
   .lab-workspace,
   .notes-layout,
-  .quiz-result-grid {
+  .quiz-result-grid,
+  .importer-grid,
+  .ai-quiz-steps {
     grid-template-columns: 1fr;
+  }
+
+  .quest-steps {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .mentor-panel {
@@ -1815,7 +2050,8 @@ button {
   .pass-tabs,
   .imrad-grid,
   .form-grid,
-  .signpost-grid {
+  .signpost-grid,
+  .quest-steps {
     grid-template-columns: 1fr;
   }
 

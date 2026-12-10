@@ -168,14 +168,15 @@
       <div class="container">
         <div class="section-header">
           <div class="section-eyebrow">03 · INTERACTIVE READING LAB</div>
-          <h2>互動式英文論文精讀實驗室</h2>
-          <p>直接拿真實風格的英文論文練手！點選「導師逐步導讀」、點擊<strong>實底線長難句</strong>看文法骨幹拆解、點擊<strong>點底線專業詞彙</strong>查語用，並幫每個段落貼上語意標籤。</p>
+          <h2>互動式英文論文精讀實驗室（支援上傳自己的 PDF）</h2>
+          <p>不只提供內建範例——你可以直接<strong>上傳自己的英文論文 PDF 或貼上段落</strong>！系統會自動切分章節、標亮學術訊號詞與長難句、提供導讀拆解，並用遊戲化闖關任務帶你從 Pass 1 讀到通關測驗。</p>
         </div>
 
         <!-- Lab Controls -->
         <div class="lab-toolbar">
           <div class="paper-switcher" id="paperSwitcher" aria-label="切換練習論文"></div>
           <div class="lab-toggles">
+            <button type="button" class="btn btn-primary btn-sm" id="openImporterBtn">+ 上傳我的論文 (PDF / 貼上)</button>
             <label class="toggle-label">
               <input type="checkbox" id="toggleTranslation" />
               顯示中文對照
@@ -186,6 +187,45 @@
             </label>
           </div>
         </div>
+
+        <!-- Custom Paper Importer Drawer -->
+        <div class="importer-drawer" id="importerDrawer" aria-label="匯入自己的英文論文">
+          <div class="importer-header">
+            <div>
+              <h3>匯入你的英文論文（完全在瀏覽器本機解析，不傳送到伺服器）</h3>
+              <p style="font-size:0.84rem; color:var(--text-secondary); margin:4px 0 0;">支援文字版 PDF、TXT 檔，或直接貼上論文的 Abstract / Intro / Method / Results 英文段落。</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="closeImporterBtn">收起 ✕</button>
+          </div>
+          <div class="importer-grid">
+            <div>
+              <label class="pdf-dropzone" id="pdfDropzone" for="pdfFileInput">
+                <span class="pdf-dropzone-icon">PDF</span>
+                <strong style="color:var(--navy-900); font-size:0.95rem;">點擊選擇或拖曳 PDF / TXT 論文到此</strong>
+                <span style="font-size:0.82rem; color:var(--text-muted);">自動擷取前 15 頁文字並切分為精讀段落</span>
+                <input type="file" id="pdfFileInput" accept=".pdf,.txt" class="sr-only" />
+              </label>
+              <div class="pdf-status" id="pdfStatus" style="margin-top:8px;"></div>
+            </div>
+            <div>
+              <div class="form-group">
+                <label class="form-label" for="customPaperTitle">論文標題（選填，上傳 PDF 會自動填入檔名）</label>
+                <input type="text" class="form-input" id="customPaperTitle" placeholder="例如：Attention Is All You Need" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="customPaperText">或直接貼上英文論文內容（建議至少 2 段以上效果最佳）</label>
+                <textarea class="form-textarea" id="customPaperText" style="min-height:115px;" placeholder="貼上 Abstract、Introduction、Method 或 Results 的英文內容..."></textarea>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="parseCustomPaperBtn">開始自動解析並帶我精讀 →</button>
+                <button type="button" class="btn btn-outline btn-sm" id="clearCustomInputBtn">清除內容</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gamified Quest & XP Progress Bar -->
+        <div class="quest-bar" id="questBar" aria-label="本篇論文精讀闖關進度"></div>
 
         <!-- Lab Split Workspace -->
         <div class="lab-workspace">
@@ -237,17 +277,49 @@
         <div class="section-header">
           <div class="section-eyebrow">04 · COMPREHENSION CHECK</div>
           <h2>三層次精熟度測驗（確認你真的讀懂）</h2>
-          <p>讀完上面的互動論文了嗎？透過「基礎理解 → 深度剖析 → 批判思考」共 6 道測驗題檢驗掌握度，每題皆附詳解與一鍵跳回原文證據句。</p>
+          <p>支援「免設定自動出題」與「AI 深度批判測驗匯入」雙模式！每題皆附詳解與一鍵跳回原文證據句，通關即可解鎖最終任務 XP。</p>
         </div>
 
         <div class="quiz-container" id="quizContainer">
           <div class="quiz-header">
             <div>
               <h3 id="quizPaperTitle">測驗載入中...</h3>
-              <div style="font-size:0.84rem; color:var(--navy-200); margin-top:4px;">測驗題目會隨上方精讀室選擇的論文自動切換</div>
+              <div id="quizModeSubtitle" style="font-size:0.84rem; color:var(--navy-200); margin-top:4px;">測驗題目會隨上方精讀室選擇的論文自動切換</div>
             </div>
             <div class="quiz-progress-meta" id="quizProgressMeta">第 1 / 6 題</div>
           </div>
+
+          <!-- Dual-Mode AI Quiz Upgrade Bar -->
+          <div class="ai-quiz-bar">
+            <div style="font-size:0.86rem; color:var(--navy-800);">
+              <strong>想針對這篇論文考更深度的批判題？</strong> 免 API Key：一鍵複製 Prompt 給 Gemini / ChatGPT，貼回 JSON 立刻變專屬測驗！
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" id="toggleAiQuizDrawerBtn">✨ 升級為 AI 深度測驗</button>
+              <button type="button" class="btn btn-outline btn-sm" id="resetAutoQuizBtn" style="display:none;">切回自動出題</button>
+            </div>
+          </div>
+
+          <div class="ai-quiz-drawer" id="aiQuizDrawer">
+            <div class="ai-quiz-steps">
+              <div class="ai-step-box">
+                <h4>步驟 1：複製專屬出題指令（Prompt）</h4>
+                <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:12px;">
+                  系統會把當前這篇論文的內容與嚴格 JSON 格式指令打包好。點下方按鈕複製後，直接貼到你平常使用的 <strong>Gemini、ChatGPT 或 Claude</strong>。
+                </p>
+                <button type="button" class="btn btn-primary btn-sm" id="copyAiPromptBtn">📋 複製 AI 出題 Prompt</button>
+              </div>
+              <div class="ai-step-box">
+                <h4>步驟 2：貼上 AI 回覆的 JSON 陣列</h4>
+                <textarea class="form-textarea" id="aiQuizJsonInput" style="min-height:92px; font-family:var(--font-mono); font-size:0.8rem;" placeholder='將 AI 回覆的 [ { "level": "...", "question": "...", ... } ] 貼在這裡...'></textarea>
+                <div style="display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" id="importAiQuizBtn">匯入並開始深度測驗 →</button>
+                  <span id="aiQuizError" style="font-size:0.8rem; color:var(--danger);"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="quiz-body" id="quizBody"></div>
         </div>
       </div>
@@ -362,7 +434,15 @@
   <!-- Toast Feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- PDF.js (client-side PDF text extraction, 100% private in browser) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
   <script src="data.js"></script>
+  <script src="custom-paper.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

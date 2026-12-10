@@ -9,7 +9,10 @@
     CHECKLIST: 'papercraft_checklist_v1',
     NOTES: 'papercraft_notes_v1',
     QUIZ_BEST: 'papercraft_quiz_best_v1',
-    TAGS: 'papercraft_tags_v1'
+    TAGS: 'papercraft_tags_v1',
+    CUSTOM_PAPER: 'papercraft_custom_paper_v1',
+    AI_QUIZ: 'papercraft_ai_quiz_v1',
+    QUESTS: 'papercraft_quests_v1'
   };
 
   /* ------------------------------------------------------------------------
@@ -18,6 +21,9 @@
   const state = {
     activePassId: 'pass1',
     activeImradId: 'abstract',
+    customPaper: loadJSON(STORAGE_KEYS.CUSTOM_PAPER, null),
+    aiQuizOverrides: loadJSON(STORAGE_KEYS.AI_QUIZ, {}),
+    quests: loadJSON(STORAGE_KEYS.QUESTS, {}),
     activePaperId: PAPERS_DATA[0].id,
     showTranslation: false,
     guidedMode: true,
@@ -266,10 +272,223 @@
   }
 
   /* ------------------------------------------------------------------------
-     Section 3: Interactive Paper Reading Lab
+     Section 3: Interactive Paper Reading Lab + Custom Importer + Quests
      ------------------------------------------------------------------------ */
+  function getAllPapers() {
+    return state.customPaper ? [...PAPERS_DATA, state.customPaper] : [...PAPERS_DATA];
+  }
+
   function getActivePaper() {
-    return PAPERS_DATA.find((p) => p.id === state.activePaperId) || PAPERS_DATA[0];
+    const all = getAllPapers();
+    return all.find((p) => p.id === state.activePaperId) || all[0];
+  }
+
+  function getPaperQuest(paperId) {
+    if (!state.quests[paperId]) {
+      state.quests[paperId] = { visited: [], inspected: [], quizPassed: false, unlocked: [] };
+    }
+    return state.quests[paperId];
+  }
+
+  function recordQuestProgress(type, key) {
+    const paper = getActivePaper();
+    const q = getPaperQuest(paper.id);
+    if (type === 'visit' && key && !q.visited.includes(key)) {
+      q.visited.push(key);
+    } else if (type === 'inspect' && key && !q.inspected.includes(key)) {
+      q.inspected.push(key);
+    } else if (type === 'quizPassed') {
+      q.quizPassed = true;
+    }
+
+    const paperTags = state.tags[paper.id] || {};
+    const tagCount = Object.values(paperTags).filter(Boolean).length;
+    const visitTarget = Math.min(3, paper.paragraphs.length);
+
+    const checks = [
+      { id: 'q1', done: q.visited.length >= visitTarget, msg: '🎉 完成關卡 1：Pass 1 鳥瞰偵查 (+25 XP)！' },
+      { id: 'q2', done: q.inspected.length >= 2, msg: '🎉 完成關卡 2：長難句／詞彙破譯 (+25 XP)！' },
+      { id: 'q3', done: tagCount >= 2, msg: '🎉 完成關卡 3：結構獵人標記 (+25 XP)！' },
+      { id: 'q4', done: Boolean(q.quizPassed), msg: '🏆 完成關卡 4：精熟度測驗通關 (+25 XP)！' }
+    ];
+
+    checks.forEach((c) => {
+      if (c.done && !q.unlocked.includes(c.id)) {
+        q.unlocked.push(c.id);
+        showToast(c.msg);
+      }
+    });
+
+    saveJSON(STORAGE_KEYS.QUESTS, state.quests);
+    renderQuestBar();
+  }
+
+  function renderQuestBar() {
+    const barEl = document.getElementById('questBar');
+    if (!barEl) return;
+    const paper = getActivePaper();
+    const q = getPaperQuest(paper.id);
+    const paperTags = state.tags[paper.id] || {};
+    const tagCount = Object.values(paperTags).filter(Boolean).length;
+    const visitTarget = Math.min(3, paper.paragraphs.length);
+
+    const steps = [
+      {
+        title: '關卡 1｜Pass 1 鳥瞰',
+        sub: `導讀瀏覽 ${Math.min(q.visited.length, visitTarget)}/${visitTarget} 段`,
+        done: q.visited.length >= visitTarget
+      },
+      {
+        title: '關卡 2｜長難句破譯',
+        sub: `點擊解析 ${Math.min(q.inspected.length, 2)}/2 次`,
+        done: q.inspected.length >= 2
+      },
+      {
+        title: '關卡 3｜結構獵人',
+        sub: `貼段落標籤 ${Math.min(tagCount, 2)}/2 個`,
+        done: tagCount >= 2
+      },
+      {
+        title: '關卡 4｜精熟通關',
+        sub: q.quizPassed ? '測驗已達 60% 以上' : '完成下方測驗 ≥60%',
+        done: Boolean(q.quizPassed)
+      }
+    ];
+
+    const xp = steps.filter((s) => s.done).length * 25;
+    let rank = '文獻新手';
+    if (xp === 100) rank = '精熟大師 🏆';
+    else if (xp >= 75) rank = '批判學者';
+    else if (xp >= 50) rank = '結構獵人';
+    else if (xp >= 25) rank = '初階探險者';
+
+    barEl.innerHTML = `
+      <div class="quest-bar-top">
+        <div class="quest-rank-group">
+          <span class="quest-rank-badge">${rank}</span>
+          <strong style="font-size:0.92rem;">本篇攻略任務：${paper.shortLabel}</strong>
+        </div>
+        <span class="quest-xp-text">${xp} / 100 XP</span>
+      </div>
+      <div class="quest-progress-track">
+        <div class="quest-progress-fill" style="width:${xp}%;"></div>
+      </div>
+      <div class="quest-steps">
+        ${steps.map((s) => `
+          <div class="quest-step ${s.done ? 'done' : ''}">
+            <span class="quest-check">${s.done ? '✓' : ''}</span>
+            <div>
+              <div style="font-weight:600;">${s.title}</div>
+              <div style="font-size:0.75rem; opacity:0.82;">${s.sub}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function initCustomImporter() {
+    const drawer = document.getElementById('importerDrawer');
+    const openBtn = document.getElementById('openImporterBtn');
+    const closeBtn = document.getElementById('closeImporterBtn');
+    const dropzone = document.getElementById('pdfDropzone');
+    const fileInput = document.getElementById('pdfFileInput');
+    const statusEl = document.getElementById('pdfStatus');
+    const titleInput = document.getElementById('customPaperTitle');
+    const textInput = document.getElementById('customPaperText');
+    const parseBtn = document.getElementById('parseCustomPaperBtn');
+    const clearBtn = document.getElementById('clearCustomInputBtn');
+
+    if (!drawer || !openBtn) return;
+
+    openBtn.addEventListener('click', () => {
+      drawer.classList.toggle('open');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      drawer.classList.remove('open');
+    });
+
+    async function handleUploadedFile(file) {
+      if (!file) return;
+      const nameNoExt = file.name.replace(/\.(pdf|txt)$/i, '');
+      statusEl.textContent = `正在解析「${file.name}」...`;
+      try {
+        let extracted = '';
+        if (/\.pdf$/i.test(file.name)) {
+          extracted = await extractTextFromPdfFile(file);
+        } else {
+          extracted = await file.text();
+        }
+        titleInput.value = nameNoExt;
+        textInput.value = extracted;
+        statusEl.textContent = `✓ 成功擷取 ${extracted.length.toLocaleString()} 字元！正在載入互動精讀室...`;
+        loadCustomPaperIntoLab(nameNoExt, extracted, `檔案匯入：${file.name}`);
+      } catch (err) {
+        statusEl.textContent = `⚠ ${err.message || '檔案解析失敗，請改用貼上文字模式。'}`;
+      }
+    }
+
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleUploadedFile(e.target.files[0]);
+      }
+    });
+
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleUploadedFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    parseBtn.addEventListener('click', () => {
+      const raw = textInput.value.trim();
+      if (raw.length < 60) {
+        statusEl.textContent = '⚠ 請貼上至少 60 字以上的英文論文段落，或先上傳 PDF 檔。';
+        return;
+      }
+      loadCustomPaperIntoLab(titleInput.value.trim(), raw, '貼上英文論文匯入');
+    });
+
+    clearBtn.addEventListener('click', () => {
+      titleInput.value = '';
+      textInput.value = '';
+      fileInput.value = '';
+      statusEl.textContent = '';
+    });
+  }
+
+  function loadCustomPaperIntoLab(title, rawText, sourceLabel) {
+    const customObj = buildCustomPaperObject({ title, rawText, sourceLabel });
+    state.customPaper = customObj;
+    saveJSON(STORAGE_KEYS.CUSTOM_PAPER, customObj);
+
+    // Clear previous AI quiz override for custom paper when a new paper is uploaded
+    delete state.aiQuizOverrides[customObj.id];
+    saveJSON(STORAGE_KEYS.AI_QUIZ, state.aiQuizOverrides);
+
+    state.activePaperId = customObj.id;
+    state.guidedStepIndex = 0;
+    state.quizIndex = 0;
+    state.quizAnswers = {};
+    state.quizFinished = false;
+
+    document.getElementById('importerDrawer').classList.remove('open');
+    renderPaperSwitcher();
+    renderPaperSheet();
+    renderMentorGuide();
+    resetInspector();
+    renderAnnotationsSummary();
+    renderQuestBar();
+    renderQuiz();
+    showToast(`已成功解析「${customObj.title}」！共切分 ${customObj.paragraphs.length} 段並自動出題。`);
   }
 
   const TAG_LABELS = {
@@ -281,9 +500,10 @@
 
   function renderPaperSwitcher() {
     const switcherEl = document.getElementById('paperSwitcher');
-    switcherEl.innerHTML = PAPERS_DATA.map((p) => `
+    const papers = getAllPapers();
+    switcherEl.innerHTML = papers.map((p) => `
       <button type="button" class="paper-switch-btn ${p.id === state.activePaperId ? 'active' : ''}" data-paper="${p.id}">
-        ${p.shortLabel}
+        ${p.isCustom ? '📄 ' : ''}${p.shortLabel}
       </button>
     `).join('');
 
@@ -300,6 +520,7 @@
         renderMentorGuide();
         resetInspector();
         renderAnnotationsSummary();
+        renderQuestBar();
         renderQuiz();
         showToast(`已切換至：${getActivePaper().shortLabel}`);
       });
@@ -362,6 +583,7 @@
         saveJSON(STORAGE_KEYS.TAGS, state.tags);
         renderPaperSheet();
         renderAnnotationsSummary();
+        recordQuestProgress('tag', paraId);
       });
     });
 
@@ -372,6 +594,7 @@
         clearActiveSpans();
         el.classList.add('active');
         showVocab(el.dataset.vocab);
+        recordQuestProgress('inspect', `v:${el.dataset.vocab}`);
       });
     });
 
@@ -382,6 +605,7 @@
         clearActiveSpans();
         el.classList.add('active');
         showDissection(el.dataset.dissect);
+        recordQuestProgress('inspect', `d:${el.dataset.dissect}`);
       });
     });
   }
@@ -404,6 +628,8 @@
     const nextBtn = document.getElementById('mentorNextBtn');
     prevBtn.disabled = state.guidedStepIndex === 0;
     nextBtn.disabled = state.guidedStepIndex === paper.paragraphs.length - 1;
+
+    recordQuestProgress('visit', para.id);
   }
 
   function resetInspector() {
@@ -518,17 +744,101 @@
   }
 
   /* ------------------------------------------------------------------------
-     Section 4: Three-Level Comprehension Quiz
+     Section 4: Three-Level Comprehension Quiz (Auto + AI JSON Dual Mode)
      ------------------------------------------------------------------------ */
+  function getActiveQuiz(paper) {
+    const override = state.aiQuizOverrides[paper.id];
+    if (Array.isArray(override) && override.length > 0) {
+      return { questions: override, isAi: true };
+    }
+    return { questions: paper.quiz || [], isAi: false };
+  }
+
+  function initAiQuizControls() {
+    const toggleBtn = document.getElementById('toggleAiQuizDrawerBtn');
+    const resetBtn = document.getElementById('resetAutoQuizBtn');
+    const drawer = document.getElementById('aiQuizDrawer');
+    const copyBtn = document.getElementById('copyAiPromptBtn');
+    const importBtn = document.getElementById('importAiQuizBtn');
+    const jsonInput = document.getElementById('aiQuizJsonInput');
+    const errEl = document.getElementById('aiQuizError');
+
+    if (!toggleBtn || !drawer) return;
+
+    toggleBtn.addEventListener('click', () => {
+      drawer.classList.toggle('open');
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const paper = getActivePaper();
+      const prompt = buildAiQuizPrompt(paper);
+      try {
+        await navigator.clipboard.writeText(prompt);
+        showToast('已複製 AI 出題 Prompt！直接貼給 Gemini / ChatGPT 即可產生題庫 JSON');
+      } catch {
+        showToast('無法自動複製，請允許剪貼簿權限');
+      }
+    });
+
+    importBtn.addEventListener('click', () => {
+      errEl.textContent = '';
+      const paper = getActivePaper();
+      try {
+        const questions = parseAiQuizJson(jsonInput.value, paper.paragraphs[0]?.id || 'custom-p1');
+        state.aiQuizOverrides[paper.id] = questions;
+        saveJSON(STORAGE_KEYS.AI_QUIZ, state.aiQuizOverrides);
+        state.quizIndex = 0;
+        state.quizAnswers = {};
+        state.quizFinished = false;
+        drawer.classList.remove('open');
+        jsonInput.value = '';
+        renderQuiz();
+        showToast(`✨ 成功匯入 ${questions.length} 道 AI 深度批判測驗題！`);
+      } catch (err) {
+        errEl.textContent = `解析失敗：${err.message}`;
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      const paper = getActivePaper();
+      delete state.aiQuizOverrides[paper.id];
+      saveJSON(STORAGE_KEYS.AI_QUIZ, state.aiQuizOverrides);
+      state.quizIndex = 0;
+      state.quizAnswers = {};
+      state.quizFinished = false;
+      renderQuiz();
+      showToast('已切回預設／自動出題題庫');
+    });
+  }
+
   function renderQuiz() {
     const paper = getActivePaper();
-    const quiz = paper.quiz;
+    const { questions: quiz, isAi } = getActiveQuiz(paper);
     document.getElementById('quizPaperTitle').textContent = `精熟度檢核：${paper.title}`;
+    const subEl = document.getElementById('quizModeSubtitle');
+    const resetBtn = document.getElementById('resetAutoQuizBtn');
+    if (subEl) {
+      subEl.textContent = isAi
+        ? '目前模式：✨ AI 深度批判測驗（由你貼回的 JSON 題庫驅動）'
+        : paper.isCustom
+          ? '目前模式：⚡ 免設定自動出題（從你上傳的論文自動擷取關鍵句與學術詞）'
+          : '目前模式：內建三層次精熟題庫（也可點下方按鈕改用 AI 深度出題）';
+    }
+    if (resetBtn) {
+      resetBtn.style.display = isAi ? 'inline-flex' : 'none';
+    }
+
     const metaEl = document.getElementById('quizProgressMeta');
     const bodyEl = document.getElementById('quizBody');
 
+    if (quiz.length === 0) {
+      metaEl.textContent = '0 題';
+      bodyEl.innerHTML = `<p style="color:var(--text-secondary);">目前這篇論文文字過短，請貼上更多英文段落，或點上方「升級為 AI 深度測驗」匯入題目。</p>`;
+      return;
+    }
+
     if (state.quizFinished) {
-      renderQuizResult(paper, bodyEl, metaEl);
+      renderQuizResult(paper, quiz, bodyEl, metaEl);
       return;
     }
 
@@ -540,7 +850,7 @@
     const letters = ['A', 'B', 'C', 'D'];
     bodyEl.innerHTML = `
       <span class="quiz-level-tag">${q.level}</span>
-      <div class="quiz-question-text">${q.question}</div>
+      <div class="quiz-question-text" style="white-space:pre-line;">${q.question}</div>
       <div class="quiz-options">
         ${q.options.map((opt, idx) => {
           let cls = 'quiz-option';
@@ -550,7 +860,7 @@
           }
           return `
             <button type="button" class="${cls}" data-opt-idx="${idx}" ${hasAnswered ? 'disabled' : ''}>
-              <span class="quiz-opt-letter">${letters[idx]}</span>
+              <span class="quiz-opt-letter">${letters[idx] || idx + 1}</span>
               <span>${opt}</span>
             </button>
           `;
@@ -606,6 +916,9 @@
           const pct = Math.round((correctCount / quiz.length) * 100);
           state.quizBest[paper.id] = Math.max(state.quizBest[paper.id] || 0, pct);
           saveJSON(STORAGE_KEYS.QUIZ_BEST, state.quizBest);
+          if (pct >= 60) {
+            recordQuestProgress('quizPassed');
+          }
           updateHeroStats();
         }
         renderQuiz();
@@ -613,8 +926,7 @@
     }
   }
 
-  function renderQuizResult(paper, bodyEl, metaEl) {
-    const quiz = paper.quiz;
+  function renderQuizResult(paper, quiz, bodyEl, metaEl) {
     const correctCount = quiz.filter((item, idx) => state.quizAnswers[idx] === item.answer).length;
     const pct = Math.round((correctCount / quiz.length) * 100);
     metaEl.textContent = `完成測驗 · ${correctCount} / ${quiz.length} 題正確`;
@@ -744,7 +1056,22 @@
 
   function fillSampleNoteFromActivePaper() {
     const paper = getActivePaper();
-    if (paper.id === 'ai-pruning') {
+    if (paper.isCustom) {
+      const paperTags = state.tags[paper.id] || {};
+      const byTag = (t) =>
+        paper.paragraphs
+          .filter((p) => paperTags[p.id] === t)
+          .map((p) => `[${p.section}] ${(p.plainText || '').slice(0, 160)}...`)
+          .join('\n');
+
+      document.getElementById('noteTitle').value = paper.title;
+      document.getElementById('noteVenue').value = paper.venue;
+      document.getElementById('noteCategory').value = '自訂匯入文獻（請補充領域分類）';
+      document.getElementById('noteContext').value = byTag('problem') || (paper.paragraphs[0]?.plainText || '').slice(0, 220);
+      document.getElementById('noteContributions').value = [byTag('method'), byTag('result')].filter(Boolean).join('\n') || '（請整理本文核心方法與主要數據成果）';
+      document.getElementById('noteCorrectness').value = byTag('limit') || '（請寫下這篇論文的假設限制、實驗缺口或你的質疑）';
+      document.getElementById('noteClarity').value = '（這篇對我專題／碩論的啟發與可延伸方向）';
+    } else if (paper.id === 'ai-pruning') {
       document.getElementById('noteTitle').value = paper.title;
       document.getElementById('noteVenue').value = paper.venue;
       document.getElementById('noteCategory').value = '系統優化 / 長文本推論加速';
@@ -936,11 +1263,14 @@
     initScrollAndNav();
     renderThreePass();
     renderImrad();
+    initCustomImporter();
     renderPaperSwitcher();
     renderPaperSheet();
     renderMentorGuide();
     renderAnnotationsSummary();
+    renderQuestBar();
     initLabControls();
+    initAiQuizControls();
     renderQuiz();
     initNotesGenerator();
     initSignposts();
