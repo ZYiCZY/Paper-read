@@ -27,7 +27,8 @@
       <nav class="nav-links" id="navLinks" aria-label="主要導覽">
         <a href="#three-pass" class="nav-link">三遍閱讀法</a>
         <a href="#imrad" class="nav-link">IMRaD 結構</a>
-        <a href="#reading-lab" class="nav-link">互動精讀室</a>
+        <a href="./research-lab.html" class="nav-link">研究工作台 2.0</a>
+        <a href="#reading-lab" class="nav-link">舊版精讀室</a>
         <a href="#quiz-section" class="nav-link">理解測驗</a>
         <a href="#notes-toolkit" class="nav-link">5C 筆記</a>
         <a href="#signposts" class="nav-link">英文訊號詞</a>
@@ -76,7 +77,8 @@
           </p>
           <div class="hero-actions">
             <button type="button" class="btn btn-white" id="heroUploadBtn">📄 上傳我的論文 (PDF / 貼上)</button>
-            <a href="#reading-lab" class="btn btn-outline-light" id="heroStartLabBtn">體驗互動精讀室</a>
+            <a href="./research-lab.html" class="btn btn-outline-light">進入研究工作台 2.0 →</a>
+            <a href="#reading-lab" class="btn btn-outline-light" id="heroStartLabBtn">舊版精讀室</a>
             <a href="#three-pass" class="btn btn-outline-light" id="heroLearnMethodBtn">三遍閱讀法</a>
           </div>
           <div class="hero-stats" aria-label="個人學習進度概覽">
@@ -173,6 +175,11 @@
           <p>不只提供內建範例——你可以直接<strong>上傳自己的英文論文 PDF 或貼上段落</strong>！系統會自動切分章節、標亮學術訊號詞與長難句、提供導讀拆解，並用遊戲化闖關任務帶你從 Pass 1 讀到通關測驗。</p>
         </div>
 
+        <div style="border:1px solid #a9c7bc;border-radius:14px;background:#e7f1ec;color:#203b3a;padding:20px;margin:16px 0 24px;">
+          <h3 style="margin:0 0 8px;">PaperCraft Research Lab 2.0 · 新版研究工作台</h3>
+          <p style="margin:0 0 12px;">推薦自訂論文使用新版：完整 PDF、獨立文獻庫、逐段閱讀、原始圖表預覽、研究任務、AI 雙語教材與測驗、備份還原。下方保留舊版精讀室及原有紀錄。</p>
+          <a class="btn btn-primary" href="./research-lab.html">開啟新版研究工作台 →</a>
+        </div>
         <!-- Lab Controls -->
         <div class="lab-toolbar">
           <div class="paper-switcher" id="paperSwitcher" aria-label="切換練習論文"></div>
@@ -203,7 +210,7 @@
               <label class="pdf-dropzone" id="pdfDropzone" for="pdfFileInput">
                 <span class="pdf-dropzone-icon">PDF</span>
                 <strong style="color:var(--navy-900); font-size:0.95rem;">點擊選擇或拖曳 PDF / TXT 論文到此</strong>
-                <span style="font-size:0.82rem; color:var(--text-muted);">自動擷取前 15 頁文字並切分為精讀段落</span>
+                <span style="font-size:0.82rem; color:var(--text-muted);">舊版：擷取前 15 頁；完整論文請使用新版研究工作台</span>
                 <input type="file" id="pdfFileInput" accept=".pdf,.txt" class="sr-only" />
               </label>
               <div class="pdf-status" id="pdfStatus" style="margin-top:8px;"></div>
