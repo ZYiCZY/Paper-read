@@ -3,447 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaperCraft｜英文學術論文精讀互動指南</title>
-  <meta name="description" content="專為專題生與研究生設計的英文論文精讀互動指南：三遍閱讀法、IMRaD 結構解剖、互動式英文論文精讀實驗室、長難句拆解、理解度測驗與 5C 筆記產生器。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-weight='700' font-size='36'%3EP%3C/text%3E%3C/svg%3E" />
+  <title>PaperQuest｜用玩遊戲的方法學會精讀英文論文</title>
+  <meta name="description" content="一步步帶你讀英文論文、教你抓重點的互動闖關遊戲：摘要偵探、長難句拆彈、看圖打怪與審稿人 Boss 戰，並支援上傳自己的 PDF 自動變身專屬攻略遊戲！" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-weight='700' font-size='34'%3EPQ%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
-  <!-- Scroll Reading Progress -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <!-- Top Game HUD -->
+  <header class="hud-header">
+    <div class="hud-inner">
+      <button type="button" class="hud-brand" id="hudHomeBtn" title="回到關卡首頁">
+        <span class="hud-logo" aria-hidden="true">P</span>
+        <span>PaperQuest</span>
+      </button>
 
-  <!-- Sticky Header -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" id="brandLink">
-        <span class="brand-mark" aria-hidden="true">P</span>
-        <span>PaperCraft</span>
-        <span class="brand-sub">論文精讀指南</span>
-      </a>
+      <div class="hud-stats" aria-label="玩家遊戲進度">
+        <span class="hud-pill hud-pill-xp" id="hudXp">⭐ 0 XP</span>
+        <span class="hud-pill" id="hudCombo">🔥 0 連擊</span>
+        <span class="hud-pill" id="hudCleared">🏅 0 篇通關</span>
+      </div>
 
-      <nav class="nav-links" id="navLinks" aria-label="主要導覽">
-        <a href="#three-pass" class="nav-link">三遍閱讀法</a>
-        <a href="#imrad" class="nav-link">IMRaD 結構</a>
-        <a href="#reading-lab" class="nav-link">互動精讀室</a>
-        <a href="#quiz-section" class="nav-link">理解測驗</a>
-        <a href="#notes-toolkit" class="nav-link">5C 筆記</a>
-        <a href="#signposts" class="nav-link">英文訊號詞</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="timer-pill" id="timerToggleBtn" aria-expanded="false" aria-controls="timerModal">
-          <span aria-hidden="true">⏱</span>
-          <span id="headerTimerText">10:00</span>
-        </button>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="開啟選單" aria-expanded="false">
-          選單
-        </button>
+      <div class="hud-actions">
+        <button type="button" class="hud-btn" id="hudSelectBtn">關卡首頁</button>
+        <button type="button" class="hud-btn hud-btn-white" id="hudUploadBtn">📄 上傳我的 PDF</button>
       </div>
     </div>
   </header>
 
-  <!-- Pass Timer Popover -->
-  <aside class="timer-modal" id="timerModal" aria-label="論文精讀計時器">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-      <strong style="font-size:0.92rem; color:var(--navy-900);">精讀限時器（防卡關）</strong>
-      <button type="button" class="btn btn-outline btn-sm" id="timerCloseBtn" style="padding:2px 8px;">✕</button>
-    </div>
-    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">設定時間強制推進，避免在第一段查單字耗掉一小時。</p>
-    <div class="timer-presets">
-      <button type="button" class="timer-preset-btn active" data-minutes="10">Pass 1<br>10 分</button>
-      <button type="button" class="timer-preset-btn" data-minutes="25">Pass 2<br>25 分</button>
-      <button type="button" class="timer-preset-btn" data-minutes="45">Pass 3<br>45 分</button>
-    </div>
-    <div class="timer-display-big" id="timerDisplayBig">10:00</div>
-    <div class="timer-controls">
-      <button type="button" class="btn btn-primary btn-sm" id="timerStartPauseBtn">開始計時</button>
-      <button type="button" class="btn btn-outline btn-sm" id="timerResetBtn">重設</button>
-    </div>
-  </aside>
+  <!-- Single-Screen Focused Game Stage -->
+  <main class="stage-wrap" id="appStage" aria-live="polite"></main>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-eyebrow">ACADEMIC READING PLAYBOOK · FOR RESEARCHERS</div>
-          <h1>從「看不懂英文論文」到<br>精熟、批判與寫進研究</h1>
-          <p class="hero-lead">
-            讀論文不是背英文課文，而是帶著問題「獵取資訊」。透過三遍閱讀法、互動式英文論文精讀實驗室、長難句結構拆解與理解度檢核測驗，建立專題與研究所必備的系統化文獻閱讀力。
-          </p>
-          <div class="hero-actions">
-            <button type="button" class="btn btn-white" id="heroUploadBtn">📄 上傳我的論文 (PDF / 貼上)</button>
-            <a href="#reading-lab" class="btn btn-outline-light" id="heroStartLabBtn">體驗互動精讀室</a>
-            <a href="#three-pass" class="btn btn-outline-light" id="heroLearnMethodBtn">三遍閱讀法</a>
-          </div>
-          <div class="hero-stats" aria-label="個人學習進度概覽">
-            <div>
-              <div class="hero-stat-value" id="statChecklist">0 / 14</div>
-              <div class="hero-stat-label">三遍檢核完成</div>
-            </div>
-            <div>
-              <div class="hero-stat-value" id="statQuizBest">--</div>
-              <div class="hero-stat-label">測驗最高掌握度</div>
-            </div>
-            <div>
-              <div class="hero-stat-value" id="statNotes">0 欄</div>
-              <div class="hero-stat-label">5C 筆記已填寫</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Quick Diagnostic Entry -->
-        <div class="diagnostic-card">
-          <div class="diagnostic-title">你現在卡在哪一關？點選直接對症下藥</div>
-          <div class="diagnostic-sub">專為專題生與研究生常見的 4 大讀論文痛點設計：</div>
-          <div class="diagnostic-list">
-            <button type="button" class="diagnostic-btn" data-jump="#three-pass" data-action="pass1">
-              <span>看到整頁英文就想睡，不知道從哪開始讀</span>
-              <span>三遍法 →</span>
-            </button>
-            <button type="button" class="diagnostic-btn" data-jump="#reading-lab" data-action="lab-dissect">
-              <span>英文長難句好長，查完每個單字還是看不懂</span>
-              <span>長難句拆解 →</span>
-            </button>
-            <button type="button" class="diagnostic-btn" data-jump="#quiz-section" data-action="quiz">
-              <span>好像讀完了，但不確定自己是不是真的懂</span>
-              <span>精熟度測驗 →</span>
-            </button>
-            <button type="button" class="diagnostic-btn" data-jump="#notes-toolkit" data-action="notes">
-              <span>讀完就忘記重點，組會報 paper 沒頭緒</span>
-              <span>5C 筆記模板 →</span>
-            </button>
-          </div>
-        </div>
+  <!-- Upload My Paper Modal -->
+  <div class="modal-backdrop hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="uploadModalTitle">📄 上傳你的論文，變成專屬闖關遊戲</h3>
+        <button type="button" class="btn btn-white btn-sm" id="closeUploadModalBtn">✕</button>
       </div>
-    </section>
+      <p style="font-size:0.88rem; color:var(--text-sub); margin-bottom:14px;">
+        完全在你的瀏覽器本機解析（不會上傳伺服器）。丟進 PDF 或貼上英文摘要／段落，系統立刻幫你變成「痛點偵探 → 解法偵探 → 長難句拆彈 → 驗收通關」互動遊戲！
+      </p>
 
-    <!-- Section 1: Three-Pass Method -->
-    <section class="section" id="three-pass">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">01 · CORE METHODOLOGY</div>
-          <h2>三遍閱讀法（Three-Pass Approach）</h2>
-          <p>改編自滑鐵盧大學 S. Keshav 教授的經典論文閱讀心法：不要一篇論文從頭硬啃到底，而是用「三層過濾」把時間精準投資在真正值得精讀的文獻上。</p>
-        </div>
+      <label class="dropzone" id="pdfDropzone" for="pdfFileInput">
+        <strong style="color:var(--navy-900); font-size:0.98rem;">點擊選擇或拖曳英文論文 PDF / TXT 到此</strong>
+        <span style="font-size:0.82rem; color:var(--text-muted);">自動擷取文字並生成專屬關卡</span>
+        <input type="file" id="pdfFileInput" accept=".pdf,.txt" class="hidden" />
+      </label>
 
-        <div class="pass-tabs" id="passTabs" role="tablist" aria-label="三遍閱讀法階段切換"></div>
-        <div class="pass-panel" id="passPanel" role="tabpanel"></div>
-      </div>
-    </section>
+      <div class="status-msg" id="uploadStatus"></div>
 
-    <!-- Section 2: IMRaD Anatomy -->
-    <section class="section section-alt" id="imrad">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">02 · PAPER ANATOMY</div>
-          <h2>英文論文 IMRaD 結構解剖與「黃金閱讀順序」</h2>
-          <p>學術論文不是小說，絕不要照頁碼順序從第 1 頁讀到最後 1 頁。掌握每個章節的功能與作者藏重點的位置，閱讀速度立刻提升兩倍。</p>
-        </div>
+      <input type="text" class="form-input" id="customTitleInput" placeholder="論文標題（選填，上傳 PDF 會自動填入檔名）" />
+      <textarea class="form-textarea" id="customTextInput" placeholder="也可以直接把英文論文的 Abstract / Introduction / Method / Results 複製貼在這裡..."></textarea>
 
-        <div class="reading-order-banner" aria-label="建議黃金閱讀順序">
-          <span class="reading-order-label">建議閱讀順序：</span>
-          <span class="order-step">1. Title &amp; Abstract</span>
-          <span class="order-arrow" aria-hidden="true">→</span>
-          <span class="order-step">2. Figures &amp; Tables</span>
-          <span class="order-arrow" aria-hidden="true">→</span>
-          <span class="order-step">3. Conclusion</span>
-          <span class="order-arrow" aria-hidden="true">→</span>
-          <span class="order-step">4. Introduction</span>
-          <span class="order-arrow" aria-hidden="true">→</span>
-          <span class="order-step">5. Method &amp; Results</span>
-        </div>
-
-        <div class="imrad-layout">
-          <div class="imrad-nav" id="imradNav" role="tablist" aria-label="論文結構章節"></div>
-          <div class="imrad-detail" id="imradDetail" role="tabpanel"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Interactive Paper Reading Lab -->
-    <section class="section" id="reading-lab">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">03 · INTERACTIVE READING LAB</div>
-          <h2>互動式英文論文精讀實驗室（支援上傳自己的 PDF）</h2>
-          <p>不只提供內建範例——你可以直接<strong>上傳自己的英文論文 PDF 或貼上段落</strong>！系統會自動切分章節、標亮學術訊號詞與長難句、提供導讀拆解，並用遊戲化闖關任務帶你從 Pass 1 讀到通關測驗。</p>
-        </div>
-
-        <!-- Lab Controls -->
-        <div class="lab-toolbar">
-          <div class="paper-switcher" id="paperSwitcher" aria-label="切換練習論文"></div>
-          <div class="lab-toggles">
-            <button type="button" class="btn btn-primary btn-sm" id="openImporterBtn">+ 上傳我的論文 (PDF / 貼上)</button>
-            <label class="toggle-label">
-              <input type="checkbox" id="toggleTranslation" />
-              顯示中文對照
-            </label>
-            <label class="toggle-label">
-              <input type="checkbox" id="toggleGuided" checked />
-              導讀聚焦模式
-            </label>
-          </div>
-        </div>
-
-        <!-- Custom Paper Importer Drawer -->
-        <div class="importer-drawer" id="importerDrawer" aria-label="匯入自己的英文論文">
-          <div class="importer-header">
-            <div>
-              <h3>匯入你的英文論文（完全在瀏覽器本機解析，不傳送到伺服器）</h3>
-              <p style="font-size:0.84rem; color:var(--text-secondary); margin:4px 0 0;">支援文字版 PDF、TXT 檔，或直接貼上論文的 Abstract / Intro / Method / Results 英文段落。</p>
-            </div>
-            <button type="button" class="btn btn-outline btn-sm" id="closeImporterBtn">收起 ✕</button>
-          </div>
-          <div class="importer-grid">
-            <div>
-              <label class="pdf-dropzone" id="pdfDropzone" for="pdfFileInput">
-                <span class="pdf-dropzone-icon">PDF</span>
-                <strong style="color:var(--navy-900); font-size:0.95rem;">點擊選擇或拖曳 PDF / TXT 論文到此</strong>
-                <span style="font-size:0.82rem; color:var(--text-muted);">自動擷取前 15 頁文字並切分為精讀段落</span>
-                <input type="file" id="pdfFileInput" accept=".pdf,.txt" class="sr-only" />
-              </label>
-              <div class="pdf-status" id="pdfStatus" style="margin-top:8px;"></div>
-            </div>
-            <div>
-              <div class="form-group">
-                <label class="form-label" for="customPaperTitle">論文標題（選填，上傳 PDF 會自動填入檔名）</label>
-                <input type="text" class="form-input" id="customPaperTitle" placeholder="例如：Attention Is All You Need" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="customPaperText">或直接貼上英文論文內容（建議至少 2 段以上效果最佳）</label>
-                <textarea class="form-textarea" id="customPaperText" style="min-height:115px;" placeholder="貼上 Abstract、Introduction、Method 或 Results 的英文內容..."></textarea>
-              </div>
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" id="parseCustomPaperBtn">開始自動解析並帶我精讀 →</button>
-                <button type="button" class="btn btn-outline btn-sm" id="clearCustomInputBtn">清除內容</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Gamified Quest & XP Progress Bar -->
-        <div class="quest-bar" id="questBar" aria-label="本篇論文精讀闖關進度"></div>
-
-        <!-- Lab Split Workspace -->
-        <div class="lab-workspace">
-          <article class="paper-sheet" id="paperSheet" aria-label="互動英文論文閱讀區"></article>
-
-          <aside class="mentor-panel" aria-label="互動輔助導師面板">
-            <!-- Guided Mentor Card -->
-            <div class="mentor-card mentor-card-dark" id="mentorGuideCard">
-              <div class="mentor-step-bar">
-                <span class="mentor-step-badge" id="mentorPassBadge">Pass 1</span>
-                <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--navy-200);" id="mentorStepCounter">1 / 5</span>
-              </div>
-              <h3 id="mentorGuideTitle" style="font-size:1.05rem;">載入中...</h3>
-              <p class="mentor-guide-text" id="mentorGuideText"></p>
-              <div class="mentor-nav-btns">
-                <button type="button" class="btn btn-outline-light btn-sm" id="mentorPrevBtn">← 上一段</button>
-                <button type="button" class="btn btn-white btn-sm" id="mentorNextBtn">下一段 →</button>
-              </div>
-            </div>
-
-            <!-- Sentence Dissector & Vocab Inspector -->
-            <div class="mentor-card" id="inspectorCard">
-              <div class="inspector-title">長難句拆解 / 詞彙解析器</div>
-              <div id="inspectorContent">
-                <p class="inspector-note">
-                  點擊左側論文中<span class="dissect-trigger">底色畫線的長難句</span>，可展開「主詞 / 動詞 / 受詞 / 修飾子句」結構拆解；點擊<span class="vocab-term">點底線單字</span>，可查看學術語用解釋。
-                </p>
-              </div>
-            </div>
-
-            <!-- User Semantic Tags Summary -->
-            <div class="mentor-card">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <div class="inspector-title" style="margin-bottom:0;">我的段落標記摘要</div>
-                <button type="button" class="btn btn-outline btn-sm" id="syncTagsToNotesBtn" style="padding:3px 9px; font-size:0.76rem;">帶入 5C 筆記</button>
-              </div>
-              <div class="annotations-summary-list" id="annotationsSummary">
-                <p class="inspector-note">在左側各段落右上角點擊「痛點 / 方法 / 結果 / 限制」，建立你的結構化標記。</p>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Comprehension & Critical Thinking Quiz -->
-    <section class="section section-alt" id="quiz-section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">04 · COMPREHENSION CHECK</div>
-          <h2>三層次精熟度測驗（確認你真的讀懂）</h2>
-          <p>支援「免設定自動出題」與「AI 深度批判測驗匯入」雙模式！每題皆附詳解與一鍵跳回原文證據句，通關即可解鎖最終任務 XP。</p>
-        </div>
-
-        <div class="quiz-container" id="quizContainer">
-          <div class="quiz-header">
-            <div>
-              <h3 id="quizPaperTitle">測驗載入中...</h3>
-              <div id="quizModeSubtitle" style="font-size:0.84rem; color:var(--navy-200); margin-top:4px;">測驗題目會隨上方精讀室選擇的論文自動切換</div>
-            </div>
-            <div class="quiz-progress-meta" id="quizProgressMeta">第 1 / 6 題</div>
-          </div>
-
-          <!-- Dual-Mode AI Quiz Upgrade Bar -->
-          <div class="ai-quiz-bar">
-            <div style="font-size:0.86rem; color:var(--navy-800);">
-              <strong>想針對這篇論文考更深度的批判題？</strong> 免 API Key：一鍵複製 Prompt 給 Gemini / ChatGPT，貼回 JSON 立刻變專屬測驗！
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline btn-sm" id="toggleAiQuizDrawerBtn">✨ 升級為 AI 深度測驗</button>
-              <button type="button" class="btn btn-outline btn-sm" id="resetAutoQuizBtn" style="display:none;">切回自動出題</button>
-            </div>
-          </div>
-
-          <div class="ai-quiz-drawer" id="aiQuizDrawer">
-            <div class="ai-quiz-steps">
-              <div class="ai-step-box">
-                <h4>步驟 1：複製專屬出題指令（Prompt）</h4>
-                <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:12px;">
-                  系統會把當前這篇論文的內容與嚴格 JSON 格式指令打包好。點下方按鈕複製後，直接貼到你平常使用的 <strong>Gemini、ChatGPT 或 Claude</strong>。
-                </p>
-                <button type="button" class="btn btn-primary btn-sm" id="copyAiPromptBtn">📋 複製 AI 出題 Prompt</button>
-              </div>
-              <div class="ai-step-box">
-                <h4>步驟 2：貼上 AI 回覆的 JSON 陣列</h4>
-                <textarea class="form-textarea" id="aiQuizJsonInput" style="min-height:92px; font-family:var(--font-mono); font-size:0.8rem;" placeholder='將 AI 回覆的 [ { "level": "...", "question": "...", ... } ] 貼在這裡...'></textarea>
-                <div style="display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap;">
-                  <button type="button" class="btn btn-primary btn-sm" id="importAiQuizBtn">匯入並開始深度測驗 →</button>
-                  <span id="aiQuizError" style="font-size:0.8rem; color:var(--danger);"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="quiz-body" id="quizBody"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: 5C Paper Note Generator -->
-    <section class="section" id="notes-toolkit">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">05 · RESEARCHER'S TOOLKIT</div>
-          <h2>「5C 論文筆記」與組會 3 分鐘報告產生器</h2>
-          <p>讀完論文馬上忘記？用學術界最實用的 5C 框架整理筆記（自動儲存在瀏覽器中），一鍵複製 Markdown 貼到 Notion / Obsidian，或直接下載 `.md` 檔保存。</p>
-        </div>
-
-        <div class="notes-layout">
-          <form class="note-form-card" id="noteForm" autocomplete="off">
-            <div class="form-grid">
-              <div class="form-group full">
-                <label class="form-label" for="noteTitle">論文標題（Paper Title）</label>
-                <input type="text" class="form-input" id="noteTitle" placeholder="例如：Adaptive Attention Pruning for Efficient Long-Context Transformers" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="noteVenue">年份 / 期刊或會議（Venue）</label>
-                <input type="text" class="form-input" id="noteVenue" placeholder="例如：ACL 2025 / Nature Water" />
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="noteCategory">1. Category 類型<span class="form-hint">理論 / 系統 / 實驗 / 綜述</span></label>
-                <input type="text" class="form-input" id="noteCategory" placeholder="例如：演算法加速 / 實驗材料設計" />
-              </div>
-              <div class="form-group full">
-                <label class="form-label" for="noteContext">2. Context 背景與痛點<span class="form-hint">前人卡在哪裡？</span></label>
-                <textarea class="form-textarea" id="noteContext" placeholder="寫下研究背景，以及現有方法還沒解決的核心瓶頸..."></textarea>
-              </div>
-              <div class="form-group full">
-                <label class="form-label" for="noteContributions">3. Contributions 核心方法與貢獻<span class="form-hint">作者提出什麼？數據好多少？</span></label>
-                <textarea class="form-textarea" id="noteContributions" placeholder="用自己的話摘要核心方法與關鍵量化結果..."></textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="noteCorrectness">4. Correctness 嚴謹度與限制<span class="form-hint">假設合理嗎？有何盲點？</span></label>
-                <textarea class="form-textarea" id="noteCorrectness" placeholder="記錄實驗漏洞、限制條件或你的質疑..."></textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="noteClarity">5. Clarity 寫作清晰度 &amp; 我的延伸點子<span class="form-hint">能怎麼用在我的研究？</span></label>
-                <textarea class="form-textarea" id="noteClarity" placeholder="這篇對我的專題／碩論有什麼啟發？"></textarea>
-              </div>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; flex-wrap:wrap; gap:10px;">
-              <button type="button" class="btn btn-outline btn-sm" id="loadSampleNoteBtn">填入當前實戰論文範例</button>
-              <button type="button" class="btn btn-outline btn-sm" id="clearNoteBtn">清空表單</button>
-            </div>
-          </form>
-
-          <div class="note-preview-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <h3 style="font-size:1.05rem;">Markdown 即時預覽</h3>
-              <span style="font-family:var(--font-mono); font-size:0.76rem; color:var(--text-muted);">自動儲存至本機</span>
-            </div>
-            <pre class="markdown-preview" id="markdownPreview"></pre>
-            <div class="preview-actions">
-              <button type="button" class="btn btn-primary" id="copyMarkdownBtn">複製 Markdown</button>
-              <button type="button" class="btn btn-outline" id="downloadMarkdownBtn">下載 .md 檔案</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 6: Academic Signposts Cheat Sheet -->
-    <section class="section section-alt" id="signposts">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">06 · ACADEMIC SIGNPOSTS</div>
-          <h2>英文論文高頻「訊號詞」速查表</h2>
-          <p>母語者讀論文很快，不是因為每個單字都懂，而是他們靠「訊號詞（Signposts）」瞬間定位作者在哪裡提痛點、提方法、報數據與承認限制。</p>
-        </div>
-
-        <div class="signpost-controls">
-          <div class="filter-pills" id="signpostFilters" role="tablist" aria-label="訊號詞分類篩選">
-            <button type="button" class="filter-pill active" data-cat="all">全部顯示</button>
-            <button type="button" class="filter-pill" data-cat="gap">研究缺口</button>
-            <button type="button" class="filter-pill" data-cat="method">提出方法</button>
-            <button type="button" class="filter-pill" data-cat="contrast">對比差異</button>
-            <button type="button" class="filter-pill" data-cat="result">實驗結果</button>
-            <button type="button" class="filter-pill" data-cat="limit">限制與反思</button>
-          </div>
-          <input type="search" class="search-input" id="signpostSearch" placeholder="搜尋英文片語或中文意思..." aria-label="搜尋訊號詞" />
-        </div>
-
-        <div class="signpost-grid" id="signpostGrid"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div>
-          <div style="font-family:var(--font-serif); font-size:1.25rem; font-weight:700; color:var(--white); margin-bottom:4px;">PaperCraft · 英文學術論文精讀互動指南</div>
-          <div style="font-size:0.86rem; color:var(--navy-200);">把每一次讀論文，變成累積研究視野的複利。</div>
-        </div>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="#top" class="btn btn-outline-light btn-sm">回到頂部 ↑</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>專為專題生與研究生設計 · 純靜態架構，適用 GitHub Pages</span>
-        <span>所有檢核進度與 5C 筆記均保存於您的瀏覽器本機（localStorage）</span>
+      <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-white btn-sm" id="cancelUploadBtn">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" id="startCustomGameBtn">🚀 生成我的專屬論文遊戲！</button>
       </div>
     </div>
-  </footer>
+  </div>
 
-  <!-- Toast Feedback -->
+  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- PDF.js (client-side PDF text extraction, 100% private in browser) -->
+  <!-- PDF.js (client-side PDF text extraction) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
     if (window.pdfjsLib) {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
   </script>
-  <script src="data.js?v=2"></script>
-  <script src="custom-paper.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="game-data.js?v=3"></script>
+  <script src="pdf-quest.js?v=3"></script>
+  <script src="game.js?v=3"></script>
 </body>
 </html>
