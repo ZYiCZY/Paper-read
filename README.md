@@ -1,5 +1,7 @@
 # PaperCraft｜英文學術論文精讀互動指南
 
+🌐 **線上公開網址（點此直接開啟）**：<https://zyiczy.github.io/Paper-read/>
+
 專為專題生與研究生設計的純靜態互動式論文閱讀學習網頁，採用**深藍與純白（Deep Navy & Crisp White）**學術期刊配色，無需建置步驟即可直接部署於 GitHub Pages。
 
 ## 核心功能
