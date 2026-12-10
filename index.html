@@ -3,80 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PaperQuest｜用玩遊戲的方法學會精讀英文論文</title>
-  <meta name="description" content="一步步帶你讀英文論文、教你抓重點的互動闖關遊戲：摘要偵探、長難句拆彈、看圖打怪與審稿人 Boss 戰，並支援上傳自己的 PDF 自動變身專屬攻略遊戲！" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-weight='700' font-size='34'%3EPQ%3C/text%3E%3C/svg%3E" />
+  <title>PaperQuest RPG｜論文地下城打怪攻略系統</title>
+  <meta name="description" content="把整篇英文論文變成 5 層打怪地下城！邊讀完整章節邊打怪：點擊關鍵句破盾、查單字收進圖鑑充能 MP、長難句拆彈暴擊、擊敗 5F 審稿人巨龍 Reviewer #2 並自動生成完整 5C 戰報！" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a192f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Georgia,serif' font-weight='700' font-size='32'%3EPQ%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
-  <!-- Top Game HUD -->
+  <!-- Top RPG HUD -->
   <header class="hud-header">
     <div class="hud-inner">
-      <button type="button" class="hud-brand" id="hudHomeBtn" title="回到關卡首頁">
+      <button type="button" class="hud-brand" id="hudHomeBtn" title="回到副本大廳">
         <span class="hud-logo" aria-hidden="true">P</span>
-        <span>PaperQuest</span>
+        <span>PaperQuest RPG</span>
       </button>
 
-      <div class="hud-stats" aria-label="玩家遊戲進度">
-        <span class="hud-pill hud-pill-xp" id="hudXp">⭐ 0 XP</span>
-        <span class="hud-pill" id="hudCombo">🔥 0 連擊</span>
-        <span class="hud-pill" id="hudCleared">🏅 0 篇通關</span>
+      <div class="hud-player-stats" aria-label="角色狀態">
+        <span class="hud-badge hud-badge-lv" id="hudLv">Lv.1 實習研究生</span>
+        <span class="hud-badge" id="hudXp">⭐ 0 XP</span>
       </div>
 
       <div class="hud-actions">
-        <button type="button" class="hud-btn" id="hudSelectBtn">關卡首頁</button>
-        <button type="button" class="hud-btn hud-btn-white" id="hudUploadBtn">📄 上傳我的 PDF</button>
+        <button type="button" class="hud-btn" id="hudGrimoireBtn">📖 圖鑑 (<span id="hudGrimoireCount">0</span>)</button>
+        <button type="button" class="hud-btn" id="hudAchBtn">🏅 成就 (<span id="hudAchCount">0/6</span>)</button>
+        <button type="button" class="hud-btn" id="hudSoundBtn">🔊 音效開</button>
+        <button type="button" class="hud-btn hud-btn-white" id="hudUploadBtn">📄 上傳 PDF 轉副本</button>
       </div>
     </div>
   </header>
 
-  <!-- Single-Screen Focused Game Stage -->
-  <main class="stage-wrap" id="appStage" aria-live="polite"></main>
+  <!-- Main Stage (Lobby / Dual-Column Battle / Victory Report) -->
+  <main class="main-wrap" id="mainWrap" aria-live="polite"></main>
 
-  <!-- Upload My Paper Modal -->
-  <div class="modal-backdrop hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+  <!-- Modal 1: PDF / Full-Text Dungeon Builder -->
+  <div class="modal-backdrop hidden" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="uploadModalTitle">📄 上傳你的論文，變成專屬闖關遊戲</h3>
-        <button type="button" class="btn btn-white btn-sm" id="closeUploadModalBtn">✕</button>
+        <h3 id="uploadTitle">📄 上傳整篇 PDF，自動生成 5 層打怪地下城</h3>
+        <button type="button" class="btn btn-white btn-sm" id="closeUploadBtn">✕</button>
       </div>
-      <p style="font-size:0.88rem; color:var(--text-sub); margin-bottom:14px;">
-        完全在你的瀏覽器本機解析（不會上傳伺服器）。丟進 PDF 或貼上英文摘要／段落，系統立刻幫你變成「痛點偵探 → 解法偵探 → 長難句拆彈 → 驗收通關」互動遊戲！
+      <p style="font-size:0.86rem; color:var(--text-sub); margin-bottom:14px;">
+        100% 在你的瀏覽器本機解析（最多讀取前 25 頁全文，不會傳送到任何伺服器）。系統會保留你的整篇論文並自動切分進 1F～5F 副本，讓你邊打怪邊完整讀完！
       </p>
 
       <label class="dropzone" id="pdfDropzone" for="pdfFileInput">
-        <strong style="color:var(--navy-900); font-size:0.98rem;">點擊選擇或拖曳英文論文 PDF / TXT 到此</strong>
-        <span style="font-size:0.82rem; color:var(--text-muted);">自動擷取文字並生成專屬關卡</span>
+        <strong style="color:var(--navy-900); font-size:0.96rem;">點擊選擇或拖曳英文論文 PDF / TXT 到此</strong>
+        <span style="font-size:0.8rem; color:var(--text-muted);">自動分配 1F Abstract → 5F Boss 殿堂</span>
         <input type="file" id="pdfFileInput" accept=".pdf,.txt" class="hidden" />
       </label>
 
-      <div class="status-msg" id="uploadStatus"></div>
+      <div id="uploadStatus" style="font-size:0.84rem; font-weight:600; color:var(--navy-700); min-height:20px; margin-bottom:10px;"></div>
 
       <input type="text" class="form-input" id="customTitleInput" placeholder="論文標題（選填，上傳 PDF 會自動填入檔名）" />
-      <textarea class="form-textarea" id="customTextInput" placeholder="也可以直接把英文論文的 Abstract / Introduction / Method / Results 複製貼在這裡..."></textarea>
+      <textarea class="form-textarea" id="customTextInput" placeholder="也可以直接貼上整篇英文論文的 Abstract / Introduction / Method / Results / Conclusion..."></textarea>
 
-      <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-white btn-sm" id="cancelUploadBtn">取消</button>
-        <button type="button" class="btn btn-primary btn-sm" id="startCustomGameBtn">🚀 生成我的專屬論文遊戲！</button>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="btn btn-gold btn-sm" id="buildDungeonBtn">⚔️ 生成我的 5 層打怪副本！</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Vocab Grimoire -->
+  <div class="modal-backdrop hidden" id="grimoireModal" role="dialog" aria-modal="true" aria-labelledby="grimoireTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="grimoireTitle">📖 魔法單字圖鑑（已收錄的英文學術詞）</h3>
+        <button type="button" class="btn btn-white btn-sm" id="closeGrimoireBtn">✕</button>
+      </div>
+      <div id="grimoireBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Achievements -->
+  <div class="modal-backdrop hidden" id="achievementsModal" role="dialog" aria-modal="true" aria-labelledby="achTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="achTitle">🏅 研究生攻略成就室</h3>
+        <button type="button" class="btn btn-white btn-sm" id="closeAchBtn">✕</button>
+      </div>
+      <div id="achievementsBody"></div>
     </div>
   </div>
 
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- PDF.js (client-side PDF text extraction) -->
+  <!-- PDF.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script>
     if (window.pdfjsLib) {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
   </script>
-  <script src="game-data.js?v=3"></script>
-  <script src="pdf-quest.js?v=3"></script>
-  <script src="game.js?v=3"></script>
+  <script src="rpg-data.js?v=4"></script>
+  <script src="pdf-dungeon.js?v=4"></script>
+  <script src="rpg-engine.js?v=4"></script>
 </body>
 </html>

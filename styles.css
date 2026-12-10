@@ -1,46 +1,48 @@
 /* ==========================================================================
-   PaperQuest — 互動式論文攻略遊戲
-   Design System: Deep Navy & Crisp White · Tactile Game UI
+   PaperQuest RPG — 論文地下城打怪攻略系統
+   Aesthetic: Deep Navy Starlight Arena × Crisp White Academic Scroll
    ========================================================================== */
 
 :root {
-  --navy-950: #06101f;
+  --navy-950: #050d1a;
   --navy-900: #0a192f;
   --navy-800: #112240;
   --navy-700: #1b365d;
-  --navy-600: #274c77;
-  --navy-500: #3a6ea5;
-  --navy-200: #c2d6eb;
-  --navy-100: #e6eff8;
+  --navy-600: #284b7a;
+  --navy-500: #3b6ea5;
+  --navy-300: #8cb2db;
+  --navy-200: #c3d8ee;
+  --navy-100: #e7f0f9;
   --navy-50: #f3f7fc;
 
   --white: #ffffff;
-  --bg: #f4f7fb;
-  --border: #d5e0ec;
-  --border-strong: #b2c5da;
-  --text: #0d1b2a;
+  --bg: #eef3f9;
+  --border: #d4e0ec;
+  --border-strong: #b0c4da;
+  --text: #0e1e33;
   --text-sub: #47586e;
   --text-muted: #6c7d93;
 
-  /* Game Feedback Tones */
+  /* RPG Semantic Colors (Scholarly & Crisp) */
+  --hp-red: #dc2626;
+  --hp-bg: #fee2e2;
+  --mp-blue: #2563eb;
+  --mp-bg: #dbeafe;
+  --shield-cyan: #0284c7;
+  --gold: #d97706;
+  --gold-light: #fef3c7;
+  --gold-border: #fcd34d;
   --green: #15803d;
   --green-bg: #ecfdf5;
   --green-border: #86efac;
-  --red: #b91c1c;
-  --red-bg: #fef2f2;
-  --red-border: #fca5a5;
-  --amber: #b45309;
-  --amber-bg: #fffbeb;
-  --amber-border: #fcd34d;
 
   --font-serif: 'Newsreader', 'Noto Serif TC', Georgia, serif;
   --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --shadow-card: 0 10px 30px rgba(10, 25, 47, 0.08);
-  --shadow-btn: 0 3px 0 rgba(6, 16, 31, 0.25);
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --shadow-sm: 0 4px 12px rgba(10, 25, 47, 0.06);
+  --shadow-md: 0 12px 30px rgba(10, 25, 47, 0.1);
+  --shadow-lg: 0 20px 50px rgba(5, 13, 26, 0.28);
 }
 
 *,
@@ -67,7 +69,7 @@ h1, h2, h3, h4 {
 }
 
 p {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.85rem;
 }
 
 p:last-child {
@@ -88,25 +90,26 @@ button {
 }
 
 /* ==========================================================================
-   Top Game HUD Bar (Deep Navy)
+   Top RPG HUD Header
    ========================================================================== */
 .hud-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--navy-900);
+  background: var(--navy-950);
   color: var(--white);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .hud-inner {
-  max-width: 960px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .hud-brand {
@@ -126,55 +129,56 @@ button {
   height: 34px;
   border-radius: 9px;
   background: var(--white);
-  color: var(--navy-900);
+  color: var(--navy-950);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
 }
 
-.hud-stats {
+.hud-player-stats {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
-.hud-pill {
+.hud-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.1);
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-family: var(--font-mono);
   font-weight: 600;
   color: var(--white);
 }
 
-.hud-pill-xp {
+.hud-badge-lv {
   background: var(--white);
-  color: var(--navy-900);
+  color: var(--navy-950);
   border-color: var(--white);
 }
 
 .hud-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  flex-wrap: wrap;
 }
 
 .hud-btn {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--white);
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 8px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 600;
   transition: background 0.15s ease;
 }
@@ -185,778 +189,839 @@ button {
 
 .hud-btn-white {
   background: var(--white);
-  color: var(--navy-900);
+  color: var(--navy-950);
   border-color: var(--white);
 }
 
 .hud-btn-white:hover {
-  background: var(--navy-50);
+  background: var(--navy-100);
 }
 
 /* ==========================================================================
-   Main Centered Game Stage
+   Main Container
    ========================================================================== */
-.stage-wrap {
+.main-wrap {
   flex: 1;
   width: 100%;
-  max-width: 880px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 28px 20px 56px;
-  display: flex;
-  flex-direction: column;
+  padding: 22px 20px 56px;
 }
 
 /* ==========================================================================
-   Tactile Buttons
+   Tactile RPG Buttons
    ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 13px 22px;
-  border-radius: 11px;
-  font-size: 0.96rem;
+  gap: 7px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 0.92rem;
   font-weight: 700;
   border: 2px solid transparent;
   transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
-.btn:active {
+.btn:active:not(:disabled) {
   transform: translateY(2px);
 }
 
-.btn-primary {
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-navy {
   background: var(--navy-900);
   color: var(--white);
   border-color: var(--navy-900);
-  box-shadow: 0 4px 0 var(--navy-950);
+  box-shadow: 0 3px 0 var(--navy-950);
 }
 
-.btn-primary:hover {
+.btn-navy:hover:not(:disabled) {
   background: var(--navy-800);
-}
-
-.btn-primary:active {
-  box-shadow: 0 1px 0 var(--navy-950);
 }
 
 .btn-white {
   background: var(--white);
   color: var(--navy-900);
   border-color: var(--border-strong);
-  box-shadow: 0 4px 0 var(--border-strong);
+  box-shadow: 0 3px 0 var(--border-strong);
 }
 
-.btn-white:hover {
+.btn-white:hover:not(:disabled) {
   background: var(--navy-50);
   border-color: var(--navy-600);
 }
 
-.btn-success {
+.btn-gold {
+  background: var(--gold);
+  color: var(--white);
+  border-color: var(--gold);
+  box-shadow: 0 3px 0 #92400e;
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: #b45309;
+}
+
+.btn-green {
   background: var(--green);
   color: var(--white);
   border-color: var(--green);
-  box-shadow: 0 4px 0 #14532d;
+  box-shadow: 0 3px 0 #14532d;
 }
 
-.btn-success:hover {
+.btn-green:hover:not(:disabled) {
   background: #166534;
 }
 
 .btn-sm {
-  padding: 9px 15px;
-  font-size: 0.86rem;
-  border-radius: 9px;
+  padding: 7px 13px;
+  font-size: 0.83rem;
+  border-radius: 8px;
 }
 
 /* ==========================================================================
-   Home / Campaign Select Screen
+   Lobby / Dungeon Select Screen
    ========================================================================== */
-.home-hero {
-  background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+.lobby-hero {
+  background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 58%, var(--navy-700) 100%);
   color: var(--white);
-  border-radius: var(--radius-lg);
-  padding: 40px 36px;
-  text-align: center;
-  box-shadow: var(--shadow-card);
-  margin-bottom: 24px;
+  border-radius: 20px;
+  padding: 38px 36px;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 30px;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 26px;
 }
 
-.home-eyebrow {
+.lobby-eyebrow {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   color: var(--navy-200);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
-.home-hero h1 {
+.lobby-hero h1 {
   color: var(--white);
   font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  font-size: clamp(1.85rem, 3.4vw, 2.55rem);
   margin-bottom: 14px;
 }
 
-.home-hero p {
+.lobby-hero p {
   color: rgba(255, 255, 255, 0.86);
-  max-width: 560px;
-  margin: 0 auto 26px;
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  margin-bottom: 24px;
 }
 
-.home-cta-row {
+.lobby-cta {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lobby-preview-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.lobby-monster-svg {
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 10px;
+  animation: floatBob 3s ease-in-out infinite;
+}
+
+.how-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px;
+  margin-bottom: 26px;
 }
 
-.home-cta-primary {
+.how-card {
   background: var(--white);
-  color: var(--navy-900);
-  border-color: var(--white);
-  box-shadow: 0 4px 0 var(--navy-200);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
 }
 
-.home-cta-primary:hover {
-  background: var(--navy-50);
-}
-
-.home-cta-outline {
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--white);
-  border-color: rgba(255, 255, 255, 0.35);
-}
-
-.home-cta-outline:hover {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.campaign-section-title {
-  font-size: 0.9rem;
+.how-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--navy-700);
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  color: var(--navy-600);
+  margin-bottom: 4px;
 }
 
-.campaign-grid {
+.how-card h4 {
+  font-size: 0.96rem;
+  margin-bottom: 5px;
+}
+
+.how-card p {
+  font-size: 0.83rem;
+  color: var(--text-sub);
+  line-height: 1.55;
+}
+
+.dungeon-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  gap: 18px;
 }
 
-.campaign-card {
+.dungeon-card {
   background: var(--white);
   border: 2px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 22px;
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  box-shadow: var(--shadow-card);
   transition: border-color 0.16s ease, transform 0.16s ease;
 }
 
-.campaign-card:hover {
-  border-color: var(--navy-600);
+.dungeon-card:hover {
+  border-color: var(--navy-700);
   transform: translateY(-2px);
 }
 
-.campaign-card.custom-card {
+.dungeon-card.custom-dungeon {
   border-color: var(--navy-700);
   background: linear-gradient(180deg, var(--white) 0%, var(--navy-50) 100%);
 }
 
-.campaign-tag {
+.dungeon-tag {
   display: inline-block;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--navy-700);
+  color: var(--navy-800);
   background: var(--navy-100);
   padding: 3px 9px;
   border-radius: 6px;
   margin-bottom: 8px;
 }
 
-.campaign-card h3 {
-  font-size: 1.08rem;
-  margin-bottom: 6px;
+.floor-mini-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
 }
 
-.campaign-card p {
-  font-size: 0.88rem;
-  color: var(--text-sub);
-  line-height: 1.6;
+.floor-mini-dot {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--navy-50);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.floor-mini-dot.cleared {
+  background: var(--green-bg);
+  border-color: var(--green-border);
+  color: var(--green);
+  font-weight: 700;
 }
 
 /* ==========================================================================
-   Active Game Stage (One Mission at a Time!)
+   5-Floor Dungeon Map Bar (Inside Battle)
    ========================================================================== */
-.stage-progress-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.stage-back-btn {
+.dungeon-topbar {
   background: var(--white);
-  border: 1px solid var(--border-strong);
-  color: var(--navy-800);
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  flex-shrink: 0;
-}
-
-.stage-back-btn:hover {
-  background: var(--navy-50);
-}
-
-.stage-bar-track {
-  flex: 1;
-  height: 12px;
-  background: var(--navy-100);
-  border-radius: 999px;
-  overflow: hidden;
   border: 1px solid var(--border);
-}
-
-.stage-bar-fill {
-  height: 100%;
-  background: var(--navy-900);
-  border-radius: 999px;
-  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.stage-step-label {
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--navy-700);
-  flex-shrink: 0;
-}
-
-/* Mentor Speech Bubble */
-.mentor-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.mentor-avatar {
-  width: 52px;
-  height: 52px;
   border-radius: 14px;
-  background: var(--navy-900);
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(10, 25, 47, 0.18);
-}
-
-.mentor-bubble {
-  flex: 1;
-  background: var(--white);
-  border: 2px solid var(--navy-200);
-  border-radius: 4px 16px 16px 16px;
   padding: 14px 18px;
-  box-shadow: 0 4px 14px rgba(10, 25, 47, 0.05);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
 }
 
-.mentor-stage-tag {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--navy-600);
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
-
-.mentor-bubble-text {
-  font-size: 0.96rem;
-  color: var(--navy-950);
-  line-height: 1.65;
-}
-
-.mentor-bubble-text strong {
-  color: var(--navy-800);
-  background: var(--navy-100);
-  padding: 1px 5px;
-  border-radius: 4px;
-}
-
-/* Main Mission Card */
-.mission-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 28px 30px;
-  box-shadow: var(--shadow-card);
-  animation: fadeSlideUp 0.28s ease;
-}
-
-@keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-6px); }
-  40% { transform: translateX(6px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(4px); }
-}
-
-.shake {
-  animation: shake 0.35s ease;
-}
-
-.mission-header {
+.dungeon-topbar-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
-}
-
-.mission-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--navy-900);
-}
-
-.hint-toggle-btn {
-  background: var(--navy-50);
-  border: 1px solid var(--border-strong);
-  color: var(--navy-700);
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.hint-toggle-btn:hover {
-  background: var(--navy-100);
-}
-
-.hint-box {
-  background: var(--amber-bg);
-  border: 1px solid var(--amber-border);
-  color: var(--amber);
-  padding: 10px 14px;
-  border-radius: 9px;
-  font-size: 0.88rem;
-  margin-bottom: 16px;
-}
-
-/* Game Type 1: Click-the-Sentence Detective */
-.sentence-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.sentence-card {
-  text-align: left;
-  width: 100%;
-  background: var(--navy-50);
-  border: 2px solid var(--border);
-  border-radius: 12px;
-  padding: 16px 18px;
-  font-family: var(--font-serif);
-  font-size: 1.08rem;
-  line-height: 1.75;
-  color: var(--navy-950);
-  transition: all 0.16s ease;
-  position: relative;
-}
-
-.sentence-card:hover:not(:disabled) {
-  background: var(--white);
-  border-color: var(--navy-600);
-  transform: translateX(3px);
-}
-
-.sentence-card.correct {
-  background: var(--green-bg);
-  border-color: var(--green);
-  color: #064e3b;
-}
-
-.sentence-card.wrong {
-  background: var(--red-bg);
-  border-color: var(--red);
-  color: var(--red);
-}
-
-.sentence-zh {
-  display: block;
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--border-strong);
-  font-family: var(--font-sans);
-  font-size: 0.86rem;
-  color: var(--text-sub);
-}
-
-.signal-word {
-  background: #dbeafe;
-  color: #1e3a8a;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 4px;
-}
-
-/* Game Type 2: Long-Sentence Bomb Defusal */
-.bomb-board {
-  background: var(--navy-50);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 18px;
-}
-
-.bomb-blocks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.clause-block {
-  text-align: left;
-  background: var(--white);
-  border: 2px solid var(--navy-200);
-  border-radius: 10px;
-  padding: 12px 15px;
-  font-family: var(--font-serif);
-  font-size: 1.04rem;
-  line-height: 1.55;
-  color: var(--navy-950);
-  box-shadow: 0 3px 0 var(--border);
-  transition: all 0.2s ease;
-}
-
-.clause-block:hover:not(:disabled) {
-  border-color: var(--navy-700);
-  transform: translateY(-2px);
-}
-
-.clause-block.trimmed {
-  background: #e2e8f0;
-  border-color: #cbd5e1;
-  color: #64748b;
-  text-decoration: line-through;
-  box-shadow: none;
-  opacity: 0.65;
-}
-
-.clause-block.core-revealed {
-  background: var(--green-bg);
-  border-color: var(--green);
-  color: #064e3b;
-  font-weight: 600;
-  box-shadow: 0 3px 0 var(--green-border);
-}
-
-.clause-block.wrong-pick {
-  background: var(--red-bg);
-  border-color: var(--red);
-}
-
-/* Game Type 3: Visual Chart + Multiple Choice */
-.chart-box {
-  background: var(--navy-50);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px 20px;
-  margin-bottom: 18px;
-}
-
-.chart-title {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--navy-800);
-  margin-bottom: 14px;
-}
-
-.chart-row {
   margin-bottom: 12px;
 }
 
-.chart-row:last-child {
-  margin-bottom: 0;
+.floor-map {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
 }
 
-.chart-row-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.86rem;
-  font-weight: 600;
-  margin-bottom: 5px;
+.floor-node {
+  text-align: left;
+  background: var(--navy-50);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  transition: all 0.16s ease;
+  color: var(--text-sub);
 }
 
-.chart-track {
-  height: 14px;
+.floor-node:hover:not(:disabled) {
+  border-color: var(--navy-600);
+}
+
+.floor-node.current {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(10, 25, 47, 0.2);
+}
+
+.floor-node.cleared {
+  background: var(--green-bg);
+  border-color: var(--green-border);
+  color: var(--green);
+}
+
+.floor-node-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.floor-node-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Dual-Column Dungeon Battle Stage (Full Paper Left + RPG Arena Right)
+   ========================================================================== */
+.battle-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Left: Full Paper Chapter Scroll (Crisp White) */
+.scroll-panel {
   background: var(--white);
   border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.scroll-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.scroll-section-badge {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--navy-100);
+  color: var(--navy-800);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.scroll-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  background: var(--navy-50);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.paper-para-block {
+  margin-bottom: 18px;
+  font-family: var(--font-serif);
+  font-size: 1.07rem;
+  line-height: 1.9;
+  color: var(--navy-950);
+}
+
+/* Interactive Paper Spans */
+.clue-sent {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 1px 2px;
+  transition: background 0.15s ease;
+}
+
+.clue-sent:hover {
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.clue-sent.clue-hit {
+  background: var(--green-bg);
+  border-bottom: 2px solid var(--green);
+  color: #064e3b;
+  font-weight: 600;
+}
+
+.clue-sent.clue-miss {
+  background: var(--hp-bg);
+}
+
+.vocab-glow {
+  border-bottom: 2px dotted var(--navy-500);
+  color: var(--navy-700);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.vocab-glow:hover,
+.vocab-glow.scanned {
+  background: var(--mp-bg);
+}
+
+.dissect-glow {
+  background: rgba(217, 119, 6, 0.1);
+  border-bottom: 2px solid var(--gold);
+  cursor: pointer;
+  padding: 1px 3px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.dissect-glow:hover {
+  background: rgba(217, 119, 6, 0.22);
+}
+
+.translation-scroll {
+  background: var(--navy-50);
+  border-left: 4px solid var(--navy-700);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-sub);
+}
+
+/* Inspector Drawer inside Left Scroll */
+.scan-result-box {
+  margin-top: 16px;
+  background: var(--navy-900);
+  color: var(--white);
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  animation: fadeUp 0.2s ease;
+}
+
+.scan-result-box h4 {
+  color: var(--white);
+  font-size: 0.96rem;
+  margin-bottom: 6px;
+}
+
+.clause-s { background: #dbeafe; color: #1e3a8a; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+.clause-v { background: #fee2e2; color: #991b1b; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+.clause-o { background: #d1fae5; color: #065f46; padding: 1px 5px; border-radius: 4px; font-weight: 700; }
+.clause-m { background: #fef3c7; color: #92400e; padding: 1px 5px; border-radius: 4px; }
+
+/* Field Note Input at Bottom of Chapter */
+.field-note-box {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.field-note-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 9px;
+  font-size: 0.88rem;
+  background: var(--navy-50);
+  color: var(--text);
+}
+
+.field-note-input:focus {
+  outline: none;
+  border-color: var(--navy-700);
+  background: var(--white);
+}
+
+/* ==========================================================================
+   Right: Deep Navy RPG Monster Arena (Sticky)
+   ========================================================================== */
+.arena-column {
+  position: sticky;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.monster-stage {
+  position: relative;
+  background: linear-gradient(165deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+  color: var(--white);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.monster-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.monster-name {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.shield-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(2, 132, 199, 0.25);
+  border: 1px solid #38bdf8;
+  color: #bae6fd;
+}
+
+.shield-pill.broken {
+  background: rgba(21, 128, 61, 0.25);
+  border-color: #4ade80;
+  color: #bbf7d0;
+}
+
+.monster-visual-wrap {
+  position: relative;
+  height: 146px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0 12px;
+}
+
+.monster-svg {
+  width: 132px;
+  height: 132px;
+  animation: floatBob 2.8s ease-in-out infinite;
+  transition: transform 0.15s ease, opacity 0.3s ease;
+}
+
+.monster-svg.hit {
+  animation: monsterHit 0.38s ease;
+}
+
+.monster-svg.defeated {
+  opacity: 0.22;
+  filter: grayscale(1);
+  transform: scale(0.85);
+}
+
+/* Floating Damage Number */
+.dmg-float {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #fcd34d;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  animation: dmgPop 0.9s ease forwards;
+}
+
+.dmg-float.player-dmg {
+  color: #fca5a5;
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes monsterHit {
+  0% { transform: translateX(0) scale(1); filter: brightness(2.5); }
+  25% { transform: translateX(-10px) scale(0.95); }
+  50% { transform: translateX(10px) scale(1.03); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0) scale(1); filter: brightness(1); }
+}
+
+@keyframes dmgPop {
+  0% { opacity: 0; transform: translate(-50%, 12px) scale(0.8); }
+  25% { opacity: 1; transform: translate(-50%, -6px) scale(1.15); }
+  100% { opacity: 0; transform: translate(-50%, -36px) scale(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HP / MP Bars */
+.stat-bar-group {
+  margin-bottom: 10px;
+}
+
+.stat-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--navy-200);
+  margin-bottom: 4px;
+}
+
+.stat-track {
+  height: 11px;
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   overflow: hidden;
 }
 
-.chart-fill {
+.stat-fill-monster {
   height: 100%;
+  background: linear-gradient(90deg, #ef4444, #f97316);
   border-radius: 999px;
-  background: var(--navy-500);
-  transition: width 0.5s ease;
+  transition: width 0.35s ease;
 }
 
-.chart-fill.highlight {
-  background: var(--navy-900);
+.player-mini-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.excerpt-box {
-  background: var(--navy-50);
-  border-left: 4px solid var(--navy-800);
-  border-radius: 0 10px 10px 0;
-  padding: 15px 18px;
-  font-family: var(--font-serif);
-  font-size: 1.04rem;
-  line-height: 1.75;
+.stat-fill-hp {
+  height: 100%;
+  background: #22c55e;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.stat-fill-mp {
+  height: 100%;
+  background: #38bdf8;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Action & Quiz Combat Card (Crisp White) */
+.combat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.combat-phase-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--navy-800);
+  background: var(--navy-100);
+  padding: 3px 8px;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+.combat-prompt {
+  font-size: 0.96rem;
+  font-weight: 700;
   color: var(--navy-950);
-  margin-bottom: 18px;
+  line-height: 1.55;
+  margin-bottom: 12px;
 }
 
-.choice-grid {
+.combat-choices {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 
-.choice-btn {
+.combat-choice-btn {
   text-align: left;
   width: 100%;
-  background: var(--white);
-  border: 2px solid var(--border-strong);
-  border-radius: 11px;
-  padding: 14px 16px;
-  font-size: 0.95rem;
+  background: var(--navy-50);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 9px;
+  padding: 11px 13px;
+  font-size: 0.88rem;
   color: var(--text);
   display: flex;
+  gap: 9px;
   align-items: flex-start;
-  gap: 12px;
-  box-shadow: 0 3px 0 var(--border);
-  transition: all 0.15s ease;
+  transition: all 0.14s ease;
 }
 
-.choice-btn:hover:not(:disabled) {
-  background: var(--navy-50);
+.combat-choice-btn:hover:not(:disabled) {
+  background: var(--white);
   border-color: var(--navy-700);
 }
 
-.choice-btn.correct {
+.combat-choice-btn.correct {
   background: var(--green-bg);
   border-color: var(--green);
   color: var(--green);
   font-weight: 700;
-  box-shadow: 0 3px 0 var(--green-border);
 }
 
-.choice-btn.wrong {
-  background: var(--red-bg);
-  border-color: var(--red);
-  color: var(--red);
-  box-shadow: 0 3px 0 var(--red-border);
+.combat-choice-btn.wrong {
+  background: var(--hp-bg);
+  border-color: var(--hp-red);
+  color: var(--hp-red);
 }
 
-.choice-key {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  background: var(--navy-100);
-  color: var(--navy-900);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 0.84rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.combat-log {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
 }
 
-/* Feedback Banner inside Mission Card */
-.feedback-banner {
-  border-radius: 11px;
-  padding: 14px 18px;
-  margin-bottom: 16px;
-  font-size: 0.93rem;
-  line-height: 1.65;
-}
-
-.feedback-banner.success {
+.combat-log.good {
   background: var(--green-bg);
-  border: 1.5px solid var(--green-border);
+  border: 1px solid var(--green-border);
   color: #14532d;
 }
 
-.feedback-banner.error {
-  background: var(--red-bg);
-  border: 1.5px solid var(--red-border);
-  color: var(--red);
+.combat-log.bad {
+  background: var(--hp-bg);
+  border: 1px solid #fca5a5;
+  color: #991b1b;
 }
 
-.mission-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+.combat-log.info {
+  background: var(--gold-light);
+  border: 1px solid var(--gold-border);
+  color: #92400e;
 }
 
 /* ==========================================================================
-   Victory & Cheat-Sheet Summary Screen
+   Victory & Full 5C Report Screen
    ========================================================================== */
-.victory-card {
+.victory-shell {
+  max-width: 860px;
+  margin: 0 auto;
   background: var(--white);
   border: 2px solid var(--navy-900);
-  border-radius: var(--radius-lg);
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: var(--shadow-card);
-  animation: fadeSlideUp 0.3s ease;
+  box-shadow: var(--shadow-md);
 }
 
-.victory-banner {
-  background: linear-gradient(150deg, var(--navy-950) 0%, var(--navy-900) 65%, var(--navy-800) 100%);
+.victory-hero {
+  background: linear-gradient(150deg, var(--navy-950) 0%, var(--navy-900) 65%, var(--navy-700) 100%);
   color: var(--white);
   padding: 34px 28px;
   text-align: center;
 }
 
-.victory-banner h2 {
+.victory-hero h2 {
   color: var(--white);
   font-family: var(--font-serif);
-  font-size: 1.85rem;
-  margin-bottom: 8px;
-}
-
-.victory-stats {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-.v-stat {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 12px;
-  padding: 12px 20px;
-  min-width: 120px;
-}
-
-.v-stat-num {
-  font-family: var(--font-mono);
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
-.v-stat-label {
-  font-size: 0.8rem;
-  color: var(--navy-200);
+  font-size: 1.9rem;
+  margin-bottom: 6px;
 }
 
 .victory-body {
   padding: 28px 30px;
 }
 
-.cheatsheet-box {
-  background: var(--navy-50);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px 22px;
-  margin: 14px 0 22px;
-}
-
-.cheatsheet-item {
-  padding: 10px 0;
-  border-bottom: 1px dashed var(--border-strong);
-  font-size: 0.93rem;
-}
-
-.cheatsheet-item:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.cheatsheet-label {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  background: var(--navy-900);
-  color: var(--white);
-  padding: 2px 8px;
-  border-radius: 5px;
-  margin-right: 8px;
+.report-pre {
+  background: var(--navy-950);
+  color: #e2ecf8;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.65;
+  padding: 18px;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  max-height: 380px;
+  overflow-y: auto;
+  margin: 14px 0 18px;
 }
 
 /* ==========================================================================
-   PDF / Text Upload Modal
+   Modals (PDF Upload / Vocab Grimoire / Achievements)
    ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(6, 16, 31, 0.65);
+  background: rgba(5, 13, 26, 0.68);
   backdrop-filter: blur(4px);
-  z-index: 200;
+  z-index: 250;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 18px;
 }
 
 .modal-card {
   background: var(--white);
-  border-radius: var(--radius-lg);
+  border-radius: 16px;
   width: 100%;
-  max-width: 620px;
-  padding: 26px 28px;
-  box-shadow: 0 20px 50px rgba(6, 16, 31, 0.35);
-  max-height: 90vh;
+  max-width: 640px;
+  max-height: 88vh;
   overflow-y: auto;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-lg);
 }
 
 .modal-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
   padding-bottom: 12px;
+  margin-bottom: 14px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -964,15 +1029,14 @@ button {
   border: 2px dashed var(--navy-500);
   background: var(--navy-50);
   border-radius: 12px;
-  padding: 24px 18px;
+  padding: 22px 16px;
   text-align: center;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-  transition: background 0.16s ease;
+  gap: 6px;
+  margin-bottom: 14px;
 }
 
 .dropzone:hover,
@@ -983,45 +1047,67 @@ button {
 .form-input,
 .form-textarea {
   width: 100%;
-  padding: 11px 13px;
+  padding: 10px 12px;
   border: 1.5px solid var(--border-strong);
   border-radius: 9px;
-  background: var(--white);
+  margin-bottom: 10px;
   color: var(--text);
-  margin-bottom: 12px;
 }
 
 .form-textarea {
-  min-height: 120px;
+  min-height: 110px;
   resize: vertical;
   line-height: 1.55;
 }
 
-.status-msg {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--navy-700);
-  margin-bottom: 12px;
-  min-height: 20px;
+.grimoire-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.grimoire-item {
+  background: var(--navy-50);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.achieve-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: var(--navy-50);
+  opacity: 0.55;
+}
+
+.achieve-item.unlocked {
+  opacity: 1;
+  background: var(--white);
+  border-color: var(--navy-600);
 }
 
 /* Toast */
 .toast {
   position: fixed;
-  bottom: 24px;
+  bottom: 22px;
   left: 50%;
   transform: translateX(-50%) translateY(12px);
-  background: var(--navy-900);
+  background: var(--navy-950);
   color: var(--white);
-  padding: 11px 20px;
+  padding: 10px 18px;
   border-radius: 999px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  box-shadow: 0 10px 28px rgba(6, 16, 31, 0.28);
+  box-shadow: var(--shadow-lg);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
-  z-index: 300;
+  z-index: 400;
 }
 
 .toast.show {
@@ -1029,21 +1115,33 @@ button {
   transform: translateX(-50%) translateY(0);
 }
 
-@media (max-width: 720px) {
-  .campaign-grid {
+@media (max-width: 960px) {
+  .lobby-hero,
+  .battle-grid,
+  .dungeon-grid {
     grid-template-columns: 1fr;
   }
 
-  .home-hero {
-    padding: 28px 20px;
+  .how-strip {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .mission-card,
-  .victory-body {
-    padding: 20px 18px;
+  .arena-column {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .floor-map {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .hud-stats {
-    display: none;
+  .how-strip,
+  .grimoire-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scroll-panel {
+    padding: 18px 16px;
   }
 }
