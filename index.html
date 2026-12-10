@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <!-- Scroll Reading Progress -->
@@ -75,8 +75,9 @@
             讀論文不是背英文課文，而是帶著問題「獵取資訊」。透過三遍閱讀法、互動式英文論文精讀實驗室、長難句結構拆解與理解度檢核測驗，建立專題與研究所必備的系統化文獻閱讀力。
           </p>
           <div class="hero-actions">
-            <a href="#reading-lab" class="btn btn-white" id="heroStartLabBtn">立即體驗互動精讀室</a>
-            <a href="#three-pass" class="btn btn-outline-light" id="heroLearnMethodBtn">先學三遍閱讀法</a>
+            <button type="button" class="btn btn-white" id="heroUploadBtn">📄 上傳我的論文 (PDF / 貼上)</button>
+            <a href="#reading-lab" class="btn btn-outline-light" id="heroStartLabBtn">體驗互動精讀室</a>
+            <a href="#three-pass" class="btn btn-outline-light" id="heroLearnMethodBtn">三遍閱讀法</a>
           </div>
           <div class="hero-stats" aria-label="個人學習進度概覽">
             <div>
@@ -441,8 +442,8 @@
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
   </script>
-  <script src="data.js"></script>
-  <script src="custom-paper.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=2"></script>
+  <script src="custom-paper.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

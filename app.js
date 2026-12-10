@@ -401,6 +401,14 @@
 
     if (!drawer || !openBtn) return;
 
+    const heroUploadBtn = document.getElementById('heroUploadBtn');
+    if (heroUploadBtn) {
+      heroUploadBtn.addEventListener('click', () => {
+        drawer.classList.add('open');
+        document.getElementById('reading-lab').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
     openBtn.addEventListener('click', () => {
       drawer.classList.toggle('open');
     });
